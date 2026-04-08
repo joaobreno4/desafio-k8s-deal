@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: db-config
+  namespace: desafio-devops
+data:
+  POSTGRES_DB: "meu_banco"
+  POSTGRES_USER: "admin"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db-secret
+  namespace: desafio-devops
+type: Opaque
+data:
+  POSTGRES_PASSWORD: c2VuaGExMjM=
