@@ -1,27 +1,36 @@
-## Desafio Kubernetes: API e Banco de Dados
+Desafio Kubernetes - Deal Group
+Repositório destinado à solução do desafio de infraestrutura e orquestração utilizando Kubernetes (Minikube).
 
-Este projeto demonstra a orquestração de uma arquitetura multicamadas utilizando Kubernetes. O objetivo foi consolidar conhecimentos em deploy de aplicações, gerenciamento de estados, segredos e comunicação interna entre serviços.
+Estrutura do Projeto
+Os manifestos estão numerados para garantir a ordem correta de aplicação:
 
-### Arquitetura do Projeto
-A solução consiste em uma API conectada a um banco de dados PostgreSQL, utilizando os seguintes objetos do Kubernetes:
+01-setup.yaml: Criação do Namespace desafio-devops.
 
-* Namespace: Isolamento do ambiente para organização dos recursos.
-* ConfigMaps e Secrets: Gerenciamento de variáveis de configuração e senhas.
-* PersistentVolumeClaim (PVC): Garantia de que os dados do banco não sejam perdidos ao reiniciar o container.
-* Deployments: Controle de réplicas e resiliência da aplicação.
-* Services: Comunicação interna e exposição da API para acesso externo.
+02-configuracoes.yaml: ConfigMaps e Secrets.
 
-### Tecnologias Utilizadas
-* Minikube
-* Kubectl
-* Docker
+03-banco.yaml: Deployment e Service do Banco de Dados (PostgreSQL).
 
-### Como Executar
+04-api.yaml: Deployment e Service da API.
 
-1. Inicie o cluster local com o comando minikube start.
-2. Aplique os arquivos de configuração na ordem correta (setup, configuracoes, banco e api) utilizando kubectl apply -f.
-3. Acesse a aplicação com o comando minikube service api-publica -n desafio-devops.
+Como rodar o projeto
+Aplicar os manifestos:
 
----
+Bash
+kubectl apply -f .
+Liberar o acesso à API (LoadBalancer local):
+Como o ambiente é local, é necessário rodar o túnel do Minikube:
 
-Projeto desenvolvido por João Breno da Silva como parte dos estudos em DevOps na Deal Group.
+Bash
+minikube tunnel
+Acessar a aplicação:
+A API estará disponível em: http://localhost
+
+Evidências de Sucesso
+Status dos Pods e Serviços
+Aqui está o print do cluster rodando com todos os pods em estado Running e o IP externo liberado:
+
+Nota: Para facilitar a gestão, utilizei aliases no terminal como kgp para listar os pods do namespace do projeto de forma rápida.
+
+<img width="706" height="249" alt="image" src="https://github.com/user-attachments/assets/a32867cb-22dc-4f4e-8a5f-64d7947979a6" />
+
+<img width="1365" height="669" alt="image" src="https://github.com/user-attachments/assets/5d48cc06-64a9-45e3-8108-59d714ac7eaf" />
